@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kesavan Raman — Portfolio</title>
+  <meta name="description" content="Kesavan Raman — B.Tech (IF) | Python • Java • C | Systems + Full‑Stack • Cloud‑ready. Cyberpunk themed, responsive portfolio."/>
+  <meta name="theme-color" content="#09f"/>
+
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&family=IBM+Plex+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@200;300;400;700" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --bg: #070812;
+      --panel: rgba(15, 20, 40, .65);
+      --panel-strong: rgba(20, 30, 60, .9);
+      --glow-cyan: #00e5ff;
+      --glow-pink: #ff00ea;
+      --glow-violet: #7a5cff;
+      --text: #e6f2ff;
+      --muted: #9bb0c8;
+      --ok: #00ffa6;
+      --warn: #ffd166;
+      --danger: #ff5e6c;
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --grid: rgba(0, 229, 255, .08);
+    }
+
+    /* Reset + base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(122,92,255,.25), transparent 60%),
+                  radial-gradient(900px 600px at 100% 0%, rgba(0,229,255,.2), transparent 60%),
+                  linear-gradient(180deg, #05060b 0%, #0a0f1e 60%, #04060e 100%);
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+
+    a{color:var(--glow-cyan); text-decoration:none}
+    a:hover{text-shadow:0 0 12px var(--glow-cyan)}
+
+    /* Background canvas */
+    #bg-canvas{position:fixed; inset:0; z-index:-2}
+    /* Neon scanlines + grid overlay */
+    .overlay{position:fixed; inset:0; z-index:-1; pointer-events:none;}
+    .overlay:before, .overlay:after{content:""; position:absolute; inset:0}
+    .overlay:before{
+      background-image: linear-gradient(transparent 98%, rgba(0,229,255,.12) 99%),
+                        linear-gradient(90deg, transparent 98%, rgba(255,0,234,.12) 99%);
+      background-size: 100% 3px, 3px 100%;
+      opacity:.05;
+    }
+    .overlay:after{
+      background: radial-gradient(650px 200px at 30% -10%, rgba(255,0,234,.18), transparent 60%),
+                  radial-gradient(650px 200px at 70% 110%, rgba(0,229,255,.18), transparent 60%);
+      filter: blur(20px);
+      mix-blend-mode: screen;
+      opacity:.6;
+      animation: floatGlow 16s ease-in-out infinite alternate;
+    }
+    @keyframes floatGlow{from{transform:translateY(-2%)} to{transform:translateY(2%)} }
+
+    /* Layout */
+    .container{width:min(1200px, 92vw); margin:0 auto; padding: 24px}
+    header{position:sticky; top:0; z-index:50; backdrop-filter: blur(8px) saturate(130%); background:linear-gradient(180deg, rgba(9,17,34,.9), rgba(9,17,34,.3)); border-bottom:1px solid rgba(122,92,255,.25)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:44px; height:44px; border-radius:14px; background: radial-gradient(circle at 30% 30%, var(--glow-cyan), transparent 50%), radial-gradient(circle at 70% 70%, var(--glow-pink), transparent 50%); box-shadow: 0 0 24px rgba(0,229,255,.55), 0 0 28px rgba(255,0,234,.25) inset}
+    .brand h1{font-family: Orbitron, sans-serif; letter-spacing: .06em; font-size: clamp(1rem, 1vw + 1rem, 1.4rem); margin:0}
+
+    .nav a{padding:10px 14px; border-radius:12px; border:1px solid transparent}
+    .nav a:hover{border-color: rgba(0,229,255,.25); background: rgba(10,20,40,.5)}
+
+    /* Mobile menu */
+    .menu-btn{display:none}
+    @media (max-width:900px){
+      .nav-links{display:none}
+      .menu-btn{display:inline-flex; gap:8px; align-items:center}
+    }
+
+    /* Hero */
+    .hero{position:relative; padding: 96px 0 42px;}
+    .badge{display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(0,229,255,.35); color:var(--muted); background: linear-gradient(180deg, rgba(0,229,255,.08), rgba(255,0,234,.06)); padding:10px 14px; border-radius:999px; font-size:.9rem; box-shadow: var(--shadow)}
+    .hero h2{font-family: Orbitron, sans-serif; font-size: clamp(2rem, 3vw + 1.6rem, 4rem); line-height:1.05; margin: 18px 0}
+    .hero p{color:var(--muted); font-size: clamp(1rem, 1vw + .6rem, 1.25rem)}
+
+    .cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:24px}
+    .btn{--h: var(--glow-cyan); --s: var(--glow-pink); position:relative; padding:12px 18px; border-radius:16px; border:1px solid rgba(0,229,255,.35); background: linear-gradient(180deg, rgba(0,229,255,.15), rgba(122,92,255,.09)); color:var(--text); font-weight:600; letter-spacing:.02em}
+    .btn:hover{box-shadow:0 0 18px var(--glow-cyan), inset 0 0 12px rgba(0,229,255,.35)}
+    .btn.secondary{background: linear-gradient(180deg, rgba(255,0,234,.12), rgba(0,229,255,.06)); border-color: rgba(255,0,234,.35)}
+
+    /* Sections */
+    section{scroll-margin-top:80px;}
+    .grid{display:grid; gap:18px}
+    .cards{display:grid; gap:18px; grid-template-columns: repeat(12, 1fr)}
+    .card{grid-column: span 4; background: var(--panel); border:1px solid rgba(122,92,255,.25); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); position:relative}
+    .card:hover{border-color: rgba(0,229,255,.35); box-shadow: 0 10px 40px rgba(0,229,255,.12)}
+    .card h3{margin: 8px 0 6px; font-family: Orbitron, sans-serif}
+    .meta{color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size:.9rem}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background: rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.25); font-size:.85rem; margin:6px 6px 0 0}
+
+    @media (max-width:1100px){ .card{grid-column: span 6} }
+    @media (max-width:720px){ .card{grid-column: span 12} .hero{padding-top:72px}}
+
+    .section-title{display:flex; align-items:center; justify-content:space-between; border-left: 4px solid var(--glow-cyan); padding-left:12px; margin: 42px 0 16px}
+    .section-title h2{font-family: Orbitron; margin:0}
+
+    /* Timeline */
+    .timeline{position:relative; padding-left:22px}
+    .timeline:before{content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background: linear-gradient(var(--glow-cyan), var(--glow-pink))}
+    .t-item{margin:18px 0; padding:14px 14px 14px 18px; background: var(--panel); border:1px solid rgba(122,92,255,.25); border-radius: 16px}
+
+    /* Footer */
+    footer{margin:42px 0 80px; color:var(--muted); text-align:center}
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{width:10px; height:10px}
+    ::-webkit-scrollbar-thumb{background: linear-gradient(var(--glow-cyan), var(--glow-pink)); border-radius:10px}
+
+    /* Reveal animations */
+    .reveal{opacity:0; transform: translateY(16px); transition: .8s ease}
+    .reveal.visible{opacity:1; transform:none}
+
+    /* Icon helper */
+    .mi{font-family:"Material Symbols Outlined"; font-weight:300; font-style: normal; font-size: 20px; display:inline-flex; vertical-align: -3px}
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>KESAVAN <span style="color:var(--glow-cyan)">RAMAN</span></h1>
+      </div>
+      <nav>
+        <a class="menu-btn" id="menuBtn"><span class="mi">menu</span> Menu</a>
+        <div class="nav-links" id="navLinks">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="badge"><span class="mi">verified_user</span> B.Tech — Information Technology, V.S.B. College of Engineering (Technical Campus)</span>
+      <h2>Full‑Stack & Systems Engineer<br><span style="color:var(--glow-cyan)">Python</span> • <span style="color:var(--glow-violet)">Java</span> • <span style="color:var(--glow-pink)">C</span></h2>
+      <p>
+        I design resilient distributed backends, build fast UIs, and tune systems close to the metal. Seeking SDE roles around <strong>₹50 LPA</strong> with impact.
+      </p>
+      <div class="cta">
+        <a class="btn" href="#projects"><span class="mi">bolt</span>&nbsp; See Projects</a>
+        <button class="btn secondary" id="printBtn"><span class="mi">download</span>&nbsp; Download Résumé</button>
+        <a class="btn" href="#contact"><span class="mi">send</span>&nbsp; Contact</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <div class="section-title"><h2>About</h2><span class="meta">Coimbatore, India · Open to Relocation</span></div>
+      <div class="grid" style="grid-template-columns:repeat(12,1fr); gap:18px">
+        <div class="card" style="grid-column:span 7">
+          <h3>Mission</h3>
+          <p>
+            Build reliable systems that scale from day one. I love crafting crisp APIs, observability-first services, and performance-tuned code.
+          </p>
+          <div class="meta">Currently exploring: Rust for services, Cloud Run, and vector databases.</div>
+        </div>
+        <div class="card" style="grid-column:span 5">
+          <h3>Fast Facts</h3>
+          <p class="meta">
+            • 6+ major projects · 15+ mini builds<br>
+            • Clean code advocate · Test‑first mindset<br>
+            • Hackathon regular · Open‑source contributor
+          </p>
+          <div>
+            <span class="chip"><span class="mi">terminal</span> CLI nerd</span>
+            <span class="chip"><span class="mi">speed</span> Perf‑minded</span>
+            <span class="chip"><span class="mi">deployed_code</span> Cloud‑ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="section-title"><h2>Skills</h2><span class="meta">Core • Tools • Concepts</span></div>
+      <div class="cards">
+        <div class="card">
+          <h3><span class="mi">code</span>&nbsp; Languages</h3>
+          <p>Python, Java, C, JavaScript/TypeScript, SQL, Bash</p>
+          <div class="meta">Also learning: Rust, Go</div>
+        </div>
+        <div class="card">
+          <h3><span class="mi">dns</span>&nbsp; Backend</h3>
+          <p>REST & GraphQL, gRPC, Spring Boot, FastAPI, Node/Express, PostgreSQL, Redis, Kafka, Docker, CI/CD</p>
+          <div class="meta">Design: DDD, Clean Architecture, 12‑factor</div>
+        </div>
+        <div class="card">
+          <h3><span class="mi">monitoring</span>&nbsp; Systems</h3>
+          <p>Linux, Containers, Nginx, Observability (OpenTelemetry, Prometheus, Grafana), Caching, Profiling</p>
+          <div class="meta">Performance: concurrency, memory, I/O</div>
+        </div>
+        <div class="card">
+          <h3><span class="mi">web</span>&nbsp; Frontend</h3>
+          <p>React‑style components (Vanilla), HTML5/CSS3, Tailwind‑like utility approach, Vite, Responsive & A11y</p>
+          <div class="meta">Animations: CSS/Canvas</div>
+        </div>
+        <div class="card">
+          <h3><span class="mi">cloud</span>&nbsp; Cloud</h3>
+          <p>AWS (EC2, S3, RDS, Lambda), GCP (Cloud Run, Firestore), Docker, GitHub Actions</p>
+          <div class="meta">IaC: Terraform (basics)</div>
+        </div>
+        <div class="card">
+          <h3><span class="mi">security</span>&nbsp; Security</h3>
+          <p>OWASP Top 10, JWT/OAuth2, rate limiting, secrets management</p>
+          <div class="meta">Threat‑model aware</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-title"><h2>Selected Projects</h2><span class="meta">Built with correctness, speed, and polish</span></div>
+      <div class="cards">
+        <article class="card">
+          <h3>TraceX — Distributed Tracing Platform</h3>
+          <p class="meta">FastAPI • Kafka • ClickHouse • OpenTelemetry • React‑like UI</p>
+          <p>Built a minimal Jaeger‑style tracing system to visualize service latency. Batching ingestion via Kafka; sub‑second queries on ClickHouse; smooth canvas rendering for flame graphs.</p>
+          <div>
+            <span class="chip">Python</span><span class="chip">Kafka</span><span class="chip">ClickHouse</span><span class="chip">Canvas</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>QuikServe — Food Ordering at Scale</h3>
+          <p class="meta">Spring Boot • PostgreSQL • Redis • Nginx</p>
+          <p>Horizontally scalable microservice set with order routing, inventory locking, and idempotent APIs. Achieved 12k req/s in local cluster tests with realistic workloads.</p>
+          <div>
+            <span class="chip">Java</span><span class="chip">Redis</span><span class="chip">Nginx</span><span class="chip">K6</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>PyLens — Static Analyzer</h3>
+          <p class="meta">Python • AST • CLI</p>
+          <p>A fast static analysis CLI for Python projects (complexity, dead code, basic taint). Focus on speed and developer ergonomics with colorful TTY UI.</p>
+          <div>
+            <span class="chip">Python</span><span class="chip">AST</span><span class="chip">CLI</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Vaulted — Secrets Manager (Edu)</h3>
+          <p class="meta">Go (learning) • AES‑GCM • TOTP</p>
+          <p>Personal vault app with end‑to‑end encryption, device‑bound keys, and TOTP generator. Emphasis on secure by default practices.</p>
+          <div>
+            <span class="chip">Go</span><span class="chip">Crypto</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>VectraNote — AI Notes</h3>
+          <p class="meta">React‑like • Local first • Embeddings</p>
+          <p>Lightweight note app with semantic search using local embeddings. Works offline; sync optional.</p>
+          <div>
+            <span class="chip">TypeScript</span><span class="chip">Embeddings</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>CacheCraft — LRU/LFU Library</h3>
+          <p class="meta">C • Threading • Benchmarks</p>
+          <p>Educational caching library in C with pluggable policies and lock‑free reads. Benchmarked and profiled on Linux.</p>
+          <div>
+            <span class="chip">C</span><span class="chip">Perf</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="section-title"><h2>Experience</h2><span class="meta">Internships • Responsibilities</span></div>
+      <div class="timeline">
+        <div class="t-item">
+          <strong>Backend Engineering Intern</strong> — Nova Cloud Labs <span class="meta">(Remote · Jan–Jun 2025)</span>
+          <p>Implemented feature‑flag service with rollout strategies; added tracing across services; wrote load tests and dashboards.</p>
+          <div class="meta">Stack: Spring Boot, Redis, PostgreSQL, Grafana</div>
+        </div>
+        <div class="t-item">
+          <strong>Teaching Assistant (Programming)</strong> — V.S.B. CETC <span class="meta">(Aug–Dec 2024)</span>
+          <p>Mentored 40+ juniors in DSA (Java) and Python scripting; ran weekly code reviews; introduced Git workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="reveal">
+      <div class="section-title"><h2>Achievements & Certifications</h2><span class="meta">Highlights curated for recruiters</span></div>
+      <div class="cards">
+        <div class="card">
+          <h3><span class="mi">emoji_events</span>&nbsp; Hackathon Finalist</h3>
+          <p>National‑level hackathon finalist for a logistics optimization tool using heuristics + caching.
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="mi">workspace_premium</span>&nbsp; AWS Cloud Practitioner</h3>
+          <p>Certified fundamentals: IAM, VPC, EC2, S3, RDS, security best practices.</p>
+        </div>
+        <div class="card">
+          <h3><span class="mi">verified</span>&nbsp; Oracle Certified Java SE (Associate)</h3>
+          <p>Java OOP, streams, concurrency, collections, and exception handling.</p>
+        </div>
+        <div class="card">
+          <h3><span class="mi">star</span>&nbsp; Open‑Source</h3>
+          <p>Contributed bug fixes and docs to small Python utilities; opened issues, wrote tests, improved CI.</p>
+        </div>
+        <div class="card">
+          <h3><span class="mi">psychology_alt</span>&nbsp; Problem Solving</h3>
+          <p>800+ coding challenges across LeetCode/HackerRank/CodeStudio; focus on data structures & algorithms.</p>
+        </div>
+        <div class="card">
+          <h3><span class="mi">translate</span>&nbsp; Communication</h3>
+          <p>English, Tamil; clear technical writing and diagramming (Mermaid/PlantUML).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="reveal">
+      <div class="section-title"><h2>Education</h2><span class="meta">V.S.B. College of Engineering (Technical Campus)</span></div>
+      <div class="t-item">
+        <strong>B.Tech — Information Technology</strong> <span class="meta">2022–2026 (Expected)</span>
+        <p class="meta">Coursework: DSA, DBMS, OS, Networks, Distributed Systems, Cloud, Security</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="section-title"><h2>Contact</h2><span class="meta">Let’s build something great</span></div>
+      <div class="cards">
+        <div class="card">
+          <h3><span class="mi">mail</span>&nbsp; Email</h3>
+          <p><a href="mailto:kesavan.raman.dev@example.com" id="emailLink">kesavan.raman.dev@example.com</a></p>
+          <button class="btn" id="copyEmail"><span class="mi">content_copy</span>&nbsp; Copy Email</button>
+        </div>
+        <div class="card">
+          <h3><span class="mi">public</span>&nbsp; Profiles</h3>
+          <p><a href="#" aria-label="GitHub">GitHub</a> · <a href="#" aria-label="LinkedIn">LinkedIn</a> · <a href="#" aria-label="LeetCode">LeetCode</a></p>
+          <div class="meta">Update these links with your actual profiles.</div>
+        </div>
+        <div class="card">
+          <h3><span class="mi">location_on</span>&nbsp; Location</h3>
+          <p>Coimbatore, Tamil Nadu, India</p>
+          <div class="meta">Open to remote & on‑site roles across India.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="yr"></span> Kesavan Raman · Crafted with vanilla HTML/CSS/JS · Cyberpunk edition
+    </footer>
+  </main>
+
+  <!-- JSON‑LD for rich results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kesavan Raman",
+    "jobTitle": "Software Engineer",
+    "alumniOf": "V.S.B. College of Engineering (Technical Campus)",
+    "email": "mailto:kesavan.raman.dev@example.com",
+    "knowsAbout": ["Python","Java","C","Distributed Systems","Cloud","Frontend","Databases"],
+    "address": {"@type":"PostalAddress","addressLocality":"Coimbatore","addressRegion":"TN","addressCountry":"IN"}
+  }
+  </script>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if(menuBtn){
+      menuBtn.addEventListener('click', ()=>{
+        const open = navLinks.style.display === 'block';
+        navLinks.style.display = open ? 'none' : 'block';
+      });
+    }
+
+    // Print to PDF for Resume
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    // Copy email
+    document.getElementById('copyEmail').addEventListener('click', ()=>{
+      const email = document.getElementById('emailLink').textContent.trim();
+      navigator.clipboard.writeText(email).then(()=>{
+        const old = event.target.innerHTML;
+        event.target.innerHTML = '<span class="mi">check</span>&nbsp; Copied!';
+        setTimeout(()=> event.target.innerHTML = old, 1500);
+      });
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Background particles canvas — neon cyber grid vibes
+    const c = document.getElementById('bg-canvas');
+    const ctx = c.getContext('2d');
+    let dpr = Math.max(1, window.devicePixelRatio || 1);
+    let w, h, particles, raf;
+
+    function resize(){
+      w = c.width = Math.floor(innerWidth * dpr);
+      h = c.height = Math.floor(innerHeight * dpr);
+      c.style.width = innerWidth + 'px';
+      c.style.height = innerHeight + 'px';
+      init();
+    }
+
+    function init(){
+      const count = Math.min(140, Math.floor((w*h)/(14000*dpr)));
+      particles = new Array(count).fill(0).map(()=>({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        vx: (Math.random()-.5)*.12*dpr,
+        vy: (Math.random()-.5)*.12*dpr,
+        r: (Math.random()*1.2+0.6)*dpr
+      }));
+      cancelAnimationFrame(raf);
+      loop();
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      // subtle grid lines
+      ctx.globalAlpha = .06; ctx.strokeStyle = '#00e5ff';
+      const step = 48*dpr; ctx.beginPath();
+      for(let x=0; x<w; x+=step){ctx.moveTo(x,0); ctx.lineTo(x,h)}
+      for(let y=0; y<h; y+=step){ctx.moveTo(0,y); ctx.lineTo(w,y)}
+      ctx.stroke();
+
+      // particles
+      ctx.globalAlpha = 1;
+      particles.forEach(p=>{
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+        const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+        g.addColorStop(0,'rgba(0,229,255,.9)');
+        g.addColorStop(1,'rgba(255,0,234,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r*3,0,Math.PI*2); ctx.fill();
+      });
+
+      // connecting lines
+      for(let i=0;i<particles.length;i++){
+        for(let j=i+1;j<particles.length;j++){
+          const a = particles[i], b = particles[j];
+          const dx = a.x-b.x, dy=a.y-b.y; const dist = Math.hypot(dx,dy);
+          if(dist<120*dpr){
+            ctx.globalAlpha = 0.06 * (1 - dist/(120*dpr));
+            const g2 = ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+            g2.addColorStop(0,'#00e5ff'); g2.addColorStop(1,'#ff00ea');
+            ctx.strokeStyle = g2; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+    }
+
+    function loop(){ draw(); raf = requestAnimationFrame(loop); }
+    addEventListener('resize', resize, {passive:true}); resize();
+  </script>
+</body>
+</html>
